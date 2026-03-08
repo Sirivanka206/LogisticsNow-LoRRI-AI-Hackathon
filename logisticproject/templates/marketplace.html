@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Freight Marketplace</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(120deg,#1e3c72,#2a5298);
+color:white;
+text-align:center;
+}
+
+.container{
+width:80%;
+margin:auto;
+}
+
+.card{
+
+background:white;
+color:black;
+padding:20px;
+margin:20px;
+border-radius:10px;
+}
+
+button{
+background:#2a5298;
+color:white;
+padding:10px 20px;
+border:none;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🚚 Freight Marketplace</h1>
+
+<div class="container">
+
+{% for load in loads %}
+
+<div class="card">
+
+<h3>{{load.pickup}} → {{load.delivery}}</h3>
+
+<p>Weight: {{load.weight}} Tons</p>
+
+<p>Max Price: ₹{{load.max_price}}</p>
+
+<a href="/accept/{{load.id}}">
+<button>Accept Load</button>
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

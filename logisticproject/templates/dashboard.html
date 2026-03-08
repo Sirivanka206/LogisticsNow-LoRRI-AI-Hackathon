@@ -1,0 +1,11 @@
+<h1>Deal Dashboard</h1>
+
+{% if load %}
+
+<h2>Load Accepted</h2>
+
+<p>Route: {{load.pickup}} → {{load.delivery}}</p>
+<p>Weight: {{load.weight}} Tons</p>
+<p>Price: ₹{{load.max_price}}</p>
+
+{% endif %}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>AI Freight Negotiation</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(120deg,#1e3c72,#2a5298);
+color:white;
+text-align:center;
+padding:40px;
+}
+
+.container{
+background:white;
+color:black;
+padding:30px;
+border-radius:10px;
+width:500px;
+margin:auto;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+padding:12px 20px;
+background:#2a5298;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🚚 Autonomous Freight Negotiation Agent</h1>
+
+<div class="container">
+
+<form method="POST">
+
+<h3>Freight Request</h3>
+
+<select name="pickup">
+<option>Chennai</option>
+<option>Bangalore</option>
+<option>Mumbai</option>
+<option>Delhi</option>
+</select>
+
+<select name="delivery">
+<option>Bangalore</option>
+<option>Hyderabad</option>
+<option>Delhi</option>
+<option>Jaipur</option>
+</select>
+
+<input type="number" name="weight" placeholder="Load Weight (tons)" required>
+
+<h3>Negotiation</h3>
+
+<input type="number" name="shipper" placeholder="Shipper Max Price" required>
+
+<input type="number" name="carrier" placeholder="Carrier Min Price" required>
+
+<button type="submit">Start Negotiation</button>
+
+</form>
+
+</div>
+
+<br>
+
+{% if distance %}
+
+<h2>Route Distance: {{distance}} km</h2>
+
+<h2>Estimated Freight Price: ₹{{estimated_price}}</h2>
+
+{% endif %}
+
+{% if rounds %}
+
+<h2>Negotiation Rounds</h2>
+
+{% for r in rounds %}
+
+<p>Offer: ₹{{r}}</p>
+
+{% endfor %}
+
+{% endif %}
+
+{% if result %}
+
+<h2>🎉 Deal Closed at ₹{{result}}</h2>
+
+{% else %}
+
+<h2>No Deal Reached</h2>
+
+{% endif %}
+
+</body>
+</html>
